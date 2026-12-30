@@ -1,5 +1,6 @@
 """Streamlit dashboard for the synthetic Bangladesh FMCG sales case study."""
 from pathlib import Path
+import runpy
 import pandas as pd
 import plotly.express as px
 import streamlit as st
@@ -9,7 +10,9 @@ DATA=ROOT/'data'/'fmcg_sales.csv'
 st.set_page_config(page_title='FMCG Sales Intelligence',page_icon='📊',layout='wide')
 st.title('FMCG Sales Intelligence Dashboard')
 st.caption('Bangladesh market case study • Synthetic demonstration data • BDT')
-if not DATA.exists(): st.error('Dataset not found. Run: python src/generate_data.py'); st.stop()
+if not DATA.exists():
+    st.info('Generating the reproducible sample dataset...')
+    runpy.run_path(str(ROOT/'src'/'generate_data.py'))
 df=pd.read_csv(DATA,parse_dates=['date'])
 with st.sidebar:
     st.header('Filters')
@@ -36,4 +39,4 @@ st.subheader('Channel performance')
 channel=f.groupby('channel',as_index=False).agg(revenue_bdt=('revenue_bdt','sum'),units_sold=('units_sold','sum'),gross_profit_bdt=('gross_profit_bdt','sum'))
 st.dataframe(channel,hide_index=True,use_container_width=True)
 st.download_button('Download filtered data (CSV)',f.to_csv(index=False).encode(),file_name='filtered_fmcg_sales.csv',mime='text/csv')
-st.info('Interpretation note: every record is simulated. Results are for demonstrating analysis methods and must not be presented as actual company performance.')
+st.info('All records are simulated for portfolio demonstration. Do not present results as actual company performance.')
