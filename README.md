@@ -44,3 +44,13 @@ python src/analyze.py
 
 ## License
 MIT. See `LICENSE`.
+
+## FMCG360 SaaS prototype
+The `fmcg360/` directory contains the interactive browser prototype, product roadmap, API scaffold, and PostgreSQL migrations for the planned FMCG360 multi-tenant SaaS product.
+
+- [Open the FMCG360 dashboard source](fmcg360/index.html)
+- [FMCG360 setup and limitations](fmcg360/README.md)
+- [API setup](fmcg360/backend/README.md)
+- [Product roadmap](fmcg360/PRODUCT_ROADMAP.md)
+
+The dashboard is a static preview. The API and database migrations are development scaffolding and are not connected to a live customer environment.
