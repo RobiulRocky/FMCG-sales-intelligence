@@ -16,3 +16,9 @@ def test_health_endpoint():
 def test_production_api_docs_are_disabled_in_ci():
     # CI sets ENVIRONMENT=test, so interactive docs should remain available there.
     assert app.docs_url == "/docs"
+
+def test_api_responses_include_security_headers():
+    response = client.get("/health")
+    assert response.headers["x-content-type-options"] == "nosniff"
+    assert response.headers["x-frame-options"] == "DENY"
+    assert response.headers["referrer-policy"] == "no-referrer"
