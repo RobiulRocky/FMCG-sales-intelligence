@@ -4,7 +4,7 @@ An interactive Streamlit portfolio project demonstrating sales analytics and com
 
 **Data integrity:** All data is synthetic and generated for learning and portfolio demonstration. It is not actual company sales data and must not be presented as such.
 
-## Dashboard features
+Dashboard features:
 - Revenue, units sold, gross profit, and gross margin KPI cards
 - Filters for date, region, product category, and sales channel
 - Monthly revenue trend
@@ -13,12 +13,12 @@ An interactive Streamlit portfolio project demonstrating sales analytics and com
 - Top-product and channel-performance tables
 - Download filtered data as CSV
 
-## Dataset
+Dataset:
 The app automatically generates `data/fmcg_sales.csv` on first launch using the reproducible script at `src/generate_data.py`. The generated dataset contains daily simulated sales records for 2025 across eight Bangladesh divisions, ten products, four categories, and three sales channels. Monetary values are in BDT.
 
 Each row is a product-region-channel-day combination, not an individual customer order. Do not interpret row counts as actual order counts.
 
-## Run locally
+Run locally
 
 ```bash
 python -m venv .venv
@@ -29,13 +29,13 @@ python src/generate_data.py  # optional; the app also generates it automatically
 streamlit run app.py
 ```
 
-## Reproduce summary analysis
+Reproduce summary analysis
 
 ```bash
 python src/analyze.py
 ```
 
-## CV project description
+CV project description
 **FMCG Sales Intelligence Dashboard | Python, Pandas, Streamlit, Plotly**
 - Built an interactive dashboard using a reproducible synthetic Bangladesh FMCG dataset.
 - Analysed revenue, units, gross profit, product/category contribution, regional performance, and channel mix.
