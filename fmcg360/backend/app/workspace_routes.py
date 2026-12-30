@@ -1,4 +1,5 @@
 import csv
+import hashlib
 import io
 from datetime import date
 from decimal import Decimal, InvalidOperation
@@ -39,7 +40,7 @@ async def import_sales(company_id: str, file: UploadFile = File(...), user_id: s
                 profit = Decimal(normalized['gross_profit'])
                 if units < 0 or revenue < 0 or not normalized['product'] or not normalized['region'] or not normalized['category']:
                     raise ValueError('Required text fields cannot be blank; units and revenue must be non-negative')
-                source_key = normalized.get('source_key') or None
+                source_key = normalized.get('source_key') or hashlib.sha256('|'.join([sale_date.isoformat(), normalized['region'], normalized['category'], normalized['product'], str(units), str(revenue), str(profit)]).encode()).hexdigest()
                 rows.append((company_id, source_key, sale_date, normalized['region'], normalized['category'], normalized['product'], units, revenue, profit))
             except (ValueError, InvalidOperation, KeyError) as exc:
                 errors.append({'line': line_no, 'error': str(exc)})
@@ -53,7 +54,7 @@ async def import_sales(company_id: str, file: UploadFile = File(...), user_id: s
         member = conn.execute("select role from public.company_members where company_id=%s and user_id=%s", (company_id,user_id)).fetchone()
         if not member:
             raise HTTPException(404, 'Workspace not found')
-        if member['role'] not in ('owner','admin','manager','analyst'):
+        if member['role'] not in ('owner','admin'):
             raise HTTPException(403, 'Your role cannot import sales data')
         inserted = 0
         duplicates = 0
