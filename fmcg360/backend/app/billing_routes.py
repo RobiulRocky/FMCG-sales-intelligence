@@ -35,14 +35,3 @@ def submit_payment(company_id: str,payload: PaymentSubmission,user_id: str = Dep
         conn.execute("insert into public.audit_logs(company_id,actor_user_id,action,target_type,target_id) values(%s,%s,'payment_submitted','payment',%s)",(company_id,user_id,str(row['id'])))
     return row
 
-@router.post('/workspaces/{company_id}/payments/{payment_id}/review')
-def review_payment(company_id: str,payment_id: str,approved: bool,user_id: str = Depends(current_user)):
-    # Manual review records a decision only. It does not activate a subscription; billing ops must reconcile funds and provision access.
-    with user_connection(user_id) as conn:
-        member=conn.execute("select role from public.company_members where company_id=%s and user_id=%s",(company_id,user_id)).fetchone()
-        if not member: raise HTTPException(404,'Workspace not found')
-        if member['role']!='owner': raise HTTPException(403,'Only the workspace owner can record a review in this scaffold')
-        row=conn.execute("update public.payments set status=%s,reviewed_by=%s,reviewed_at=now() where id=%s and company_id=%s and status='pending' returning id,status,reviewed_at",('verified' if approved else 'rejected',user_id,payment_id,company_id)).fetchone()
-        if not row: raise HTTPException(404,'Pending payment not found')
-        conn.execute("insert into public.audit_logs(company_id,actor_user_id,action,target_type,target_id) values(%s,%s,'payment_reviewed','payment',%s)",(company_id,user_id,str(payment_id)))
-    return row
