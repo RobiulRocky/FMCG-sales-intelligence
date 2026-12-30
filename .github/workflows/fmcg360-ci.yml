@@ -17,9 +17,11 @@ jobs:
       run:
         working-directory: fmcg360/backend
     env:
-      DATABASE_URL: postgresql://test:test@localhost:5432/test
+      DATABASE_URL: postgresql://test:test@localhost:5432/test?sslmode=require
       SUPABASE_JWKS_URL: https://example.invalid/.well-known/jwks.json
       SUPABASE_ISSUER: https://example.invalid/auth/v1
+      CORS_ORIGINS: http://localhost:3000
+      ENVIRONMENT: test
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
