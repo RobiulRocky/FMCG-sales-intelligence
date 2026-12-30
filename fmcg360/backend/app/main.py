@@ -41,11 +41,3 @@ def dashboard_summary(company_id: str,user_id: str = Depends(current_user)):
     revenue=float(row['revenue']); profit=float(row['gross_profit'])
     return {**row,'gross_margin_pct':round(profit/revenue*100,2) if revenue else 0}
 
-@app.post('/api/v1/sales/import-preview')
-def import_preview(company_id: str,user_id: str = Depends(current_user)):
-    # Upload is withheld until parsing, size limits and audit controls are ready.
-    with user_connection(user_id) as conn:
-        allowed=conn.execute("select 1 from public.company_members where company_id=%s and user_id=%s",(company_id,user_id)).fetchone()
-    if not allowed:
-        raise HTTPException(status_code=404,detail='Workspace not found')
-    return {'status':'not_implemented','message':'Secure CSV import is a subsequent milestone.'}
