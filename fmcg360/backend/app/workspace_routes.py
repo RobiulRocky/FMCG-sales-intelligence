@@ -38,6 +38,8 @@ async def import_sales(company_id: str, file: UploadFile = File(...), user_id: s
                 units = Decimal(normalized['units'])
                 revenue = Decimal(normalized['revenue'])
                 profit = Decimal(normalized['gross_profit'])
+                if not all(value.is_finite() for value in (units, revenue, profit)):
+                    raise ValueError('Numeric fields must contain finite numbers')
                 if units < 0 or revenue < 0 or not normalized['product'] or not normalized['region'] or not normalized['category']:
                     raise ValueError('Required text fields cannot be blank; units and revenue must be non-negative')
                 source_key = normalized.get('source_key') or hashlib.sha256('|'.join([sale_date.isoformat(), normalized['region'], normalized['category'], normalized['product'], str(units), str(revenue), str(profit)]).encode()).hexdigest()
