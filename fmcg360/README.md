@@ -1,6 +1,6 @@
-# FMCG360 — MVP Preview
+# Vantora — MVP Preview
 
-FMCG360 is a planned multi-tenant B2B SaaS product for FMCG brands, distributors and sales/marketing teams. This folder contains the first interactive front-end prototype for the Brand Intelligence module.
+Vantora is a planned multi-tenant B2B SaaS product for FMCG brands, distributors and sales/marketing teams. This folder contains the browser-only preview for Vantora's FMCG Business Intelligence & Growth Platform.
 
 ## Preview
 Open index.html in a modern browser. No build step or external dependency is required.
@@ -18,7 +18,7 @@ Required headers: date,region,category,product,units,revenue,gross_profit.
 Dates should use ISO format (YYYY-MM-DD). Numeric fields should contain plain numbers without currency symbols or thousands separators.
 
 ## Important limitations
-This is a browser-only prototype. Imported data stays in the current browser session and is not sent to a server. The demo workspace is not real authentication. There is no database, tenant isolation, user management, subscription billing, or production security yet. Do not upload confidential business data.
+This is a browser-only prototype, not the production SaaS frontend. Imported data stays in the current browser session and is not sent to a server. The demo workspace is not real authentication. There is no database, tenant isolation, user management, subscription billing, or production security yet. Do not upload confidential business data.
 
 ## Planned production architecture
 - Frontend: Next.js, TypeScript, Tailwind CSS.
