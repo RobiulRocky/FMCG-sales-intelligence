@@ -40,9 +40,13 @@ language sql stable security definer set search_path=public as $$
  select exists(select 1 from public.company_members m where m.company_id=target and m.user_id=public.fmcg360_user_id())
 $$;
 create or replace function public.fmcg360_is_admin(target uuid) returns boolean
-language sql stable security definer set search_path=public as $$
+language sql stable security definer set search_path=public as $
  select exists(select 1 from public.company_members m where m.company_id=target and m.user_id=public.fmcg360_user_id() and m.role in ('owner','admin'))
-$$;
+$;
+create or replace function public.fmcg360_can_claim_owner(target uuid) returns boolean
+language sql stable security definer set search_path=public as $
+ select exists(select 1 from public.companies c where c.id=target and c.owner_user_id=public.fmcg360_user_id())
+$;
 
 alter table public.companies enable row level security;
 alter table public.company_members enable row level security;
@@ -55,7 +59,7 @@ drop policy if exists members_workspace_read on public.company_members;
 create policy members_workspace_read on public.company_members for select using(public.fmcg360_is_member(company_id));
 drop policy if exists members_owner_insert on public.company_members;
 create policy members_owner_insert on public.company_members for insert with check(
- (user_id=public.fmcg360_user_id() and role='owner' and exists(select 1 from public.companies c where c.id=company_id and c.owner_user_id=public.fmcg360_user_id()))
+ (user_id=public.fmcg360_user_id() and role='owner' and public.fmcg360_can_claim_owner(company_id))
  or public.fmcg360_is_admin(company_id)
 );
 drop policy if exists sales_member_read on public.sales_records;
