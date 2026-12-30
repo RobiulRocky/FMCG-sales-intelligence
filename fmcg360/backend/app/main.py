@@ -5,9 +5,11 @@ from .config import settings
 from .db import user_connection
 from .security import current_user
 from .workspace_routes import router as workspace_router
+from .billing_routes import router as billing_router
 
 app = FastAPI(title='FMCG360 API', version='0.2.0')
 app.include_router(workspace_router)
+app.include_router(billing_router)
 app.add_middleware(CORSMiddleware, allow_origins=[x.strip() for x in settings.cors_origins.split(',') if x.strip()], allow_credentials=True, allow_methods=['GET','POST','OPTIONS'], allow_headers=['Authorization','Content-Type'])
 
 class WorkspaceCreate(BaseModel):
